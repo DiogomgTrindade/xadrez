@@ -12,5 +12,10 @@
             Tab = tab;
             Cor = cor;
         }
+
+        public void IncrementarQtdMovimentos()
+        {
+            QtdMovimentos++;
+        }
     }
 }
