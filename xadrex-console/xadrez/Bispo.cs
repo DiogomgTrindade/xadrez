@@ -1,12 +1,19 @@
-﻿using tabuleiro;
+﻿using System.Runtime.ConstrainedExecution;
+using tabuleiro;
 
 namespace xadrez
 {
+
     public class Bispo : Peca
     {
-        public Bispo(Tabuleiro tab, Cor cor)
-            : base(tab, cor)
+
+        public Bispo(Tabuleiro tab, Cor cor) : base(tab, cor)
         {
+        }
+
+        public override string ToString()
+        {
+            return "B";
         }
 
         private bool PodeMover(Posicao pos)
@@ -21,9 +28,9 @@ namespace xadrez
 
             Posicao pos = new Posicao(0, 0);
 
-            // noroeste
-            pos.DefinirValores(pos.Linha - 1, pos.Coluna - 1);
-            while(Tab.PosicaoValida(pos) && PodeMover(pos))
+            // NO
+            pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna - 1);
+            while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
                 if (Tab.Peca(pos) != null && Tab.Peca(pos).Cor != Cor)
@@ -33,8 +40,8 @@ namespace xadrez
                 pos.DefinirValores(pos.Linha - 1, pos.Coluna - 1);
             }
 
-            // nordeste
-            pos.DefinirValores(pos.Linha - 1, pos.Coluna + 1);
+            // NE
+            pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna + 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -45,8 +52,8 @@ namespace xadrez
                 pos.DefinirValores(pos.Linha - 1, pos.Coluna + 1);
             }
 
-            //sudeste
-            pos.DefinirValores(pos.Linha + 1, pos.Coluna + 1);
+            // SE
+            pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna + 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -57,8 +64,8 @@ namespace xadrez
                 pos.DefinirValores(pos.Linha + 1, pos.Coluna + 1);
             }
 
-            //sudoeste
-            pos.DefinirValores(pos.Linha + 1, pos.Coluna - 1);
+            // SO
+            pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna - 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -70,11 +77,6 @@ namespace xadrez
             }
 
             return mat;
-        }
-
-        public override string ToString()
-        {
-            return "B";
         }
     }
 }

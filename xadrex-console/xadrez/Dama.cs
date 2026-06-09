@@ -1,12 +1,19 @@
-﻿using tabuleiro;
+﻿using System.Runtime.ConstrainedExecution;
+using tabuleiro;
 
 namespace xadrez
 {
-    public class Dama :Peca
+
+    public class Dama : Peca
     {
-        public Dama(Tabuleiro tab, Cor cor)
-            : base(tab, cor)
+
+        public Dama(Tabuleiro Tab, Cor Cor) : base(Tab, Cor)
         {
+        }
+
+        public override string ToString()
+        {
+            return "D";
         }
 
         private bool PodeMover(Posicao pos)
@@ -22,8 +29,8 @@ namespace xadrez
             Posicao pos = new Posicao(0, 0);
 
             // esquerda
-            Posicao.DefinirValores(Posicao.Linha, Posicao.Coluna - 1);
-            while(Tab.PosicaoValida(pos) && PodeMover(pos))
+            pos.DefinirValores(Posicao.Linha, Posicao.Coluna - 1);
+            while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
                 if (Tab.Peca(pos) != null && Tab.Peca(pos).Cor != Cor)
@@ -34,7 +41,7 @@ namespace xadrez
             }
 
             // direita
-            Posicao.DefinirValores(Posicao.Linha, Posicao.Coluna + 1);
+            pos.DefinirValores(Posicao.Linha, Posicao.Coluna + 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -45,8 +52,8 @@ namespace xadrez
                 pos.DefinirValores(pos.Linha, pos.Coluna + 1);
             }
 
-            // a cima
-            Posicao.DefinirValores(Posicao.Linha - 1, Posicao.Coluna);
+            // acima
+            pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -57,8 +64,8 @@ namespace xadrez
                 pos.DefinirValores(pos.Linha - 1, pos.Coluna);
             }
 
-            // a baixo
-            Posicao.DefinirValores(Posicao.Linha + 1, Posicao.Coluna);
+            // abaixo
+            pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -69,8 +76,8 @@ namespace xadrez
                 pos.DefinirValores(pos.Linha + 1, pos.Coluna);
             }
 
-            // noroeste
-            Posicao.DefinirValores(Posicao.Linha - 1, Posicao.Coluna - 1);
+            // NO
+            pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna - 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -81,8 +88,8 @@ namespace xadrez
                 pos.DefinirValores(pos.Linha - 1, pos.Coluna - 1);
             }
 
-            // nordeste
-            Posicao.DefinirValores(Posicao.Linha - 1, Posicao.Coluna + 1);
+            // NE
+            pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna + 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -93,8 +100,8 @@ namespace xadrez
                 pos.DefinirValores(pos.Linha - 1, pos.Coluna + 1);
             }
 
-            // sudeste
-            Posicao.DefinirValores(Posicao.Linha + 1, Posicao.Coluna + 1);
+            // SE
+            pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna + 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -105,8 +112,8 @@ namespace xadrez
                 pos.DefinirValores(pos.Linha + 1, pos.Coluna + 1);
             }
 
-            // sudoeste
-            Posicao.DefinirValores(Posicao.Linha + 1, Posicao.Coluna - 1);
+            // SO
+            pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna - 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -118,11 +125,6 @@ namespace xadrez
             }
 
             return mat;
-        }
-
-        public override string ToString()
-        {
-            return "D";
         }
     }
 }
